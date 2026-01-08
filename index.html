@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Shop Source View</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@700&family=Fira+Code:wght@400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- === ACTUAL PROJECT CONTENT === -->
+    <nav class="navbar">
+        <div class="logo">☕ Bean & Brew</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact" class="btn-main">Order Now</a></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>Start Your Day Right</h1>
+            <p>Premium roasted coffee for the true enthusiast.</p>
+        </div>
+    </header>
+
+    <section id="menu" class="section">
+        <h2 class="section-title">Our Favorites</h2>
+
+        <div class="menu-container">
+            <!-- Card 1 -->
+            <div class="coffee-card">
+                <div class="image-box">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400" alt="Latte"
+                        loading="lazy">
+                    <span class="badge">Popular</span>
+                </div>
+                <h3>Classic Latte</h3>
+                <p>Smooth espresso with steamed milk.</p>
+                <span class="price">$4.50</span>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="coffee-card">
+                <div class="image-box">
+                    <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=400" alt="Cappuccino"
+                        loading="lazy">
+                </div>
+                <h3>Cappuccino</h3>
+                <p>Rich espresso with thick foam.</p>
+                <span class="price">$4.00</span>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="coffee-card">
+                <div class="image-box">
+                    <img src="https://fancifuleats.com/wp-content/uploads/2022/09/dark-chocolate-mocha-3-1.jpg"
+                        alt="Mocha" loading="lazy">
+                </div>
+                <h3>Choco Mocha</h3>
+                <p>Espresso, chocolate, and milk.</p>
+                <span class="price">$5.50</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section section-alt">
+        <h2 class="section-title">About Us</h2>
+        <div class="about-content">
+            <p>We source our beans from straight from the farmers to your cup. Quality is our middle name.</p>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <h2 class="section-title">Visit Us</h2>
+        <div class="contact-content">
+            <p>123 Coffee Lane, Brew City</p>
+            <p>Open Daily: 7am - 8pm</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Bean & Brew Coffee House.</p>
+    </footer>
+    <!-- === END PROJECT CONTENT === -->
+
+
+    <!-- === SOURCE VIEWER UI === -->
+    <div class="source-toggle-container">
+        <button class="btn-source" onclick="showSource('html')">&lt;/&gt; View HTML</button>
+        <button class="btn-source" onclick="showSource('css')"># View CSS</button>
+    </div>
+
+    <!-- Modal -->
+    <div id="sourceModal" class="source-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle" class="modal-title">Source Code</h3>
+                <button class="btn-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <code id="codeDisplay" class="code-display"></code>
+            </div>
+        </div>
+    </div>
+
+    <!-- HIDDEN FULL SOURCE CODE: CSS -->
+    <script id="full-css-source" type="text/plain">
+/* SOLUTION: Coffee Shop Landing Page */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* TASK 1: FONTS */
+    font-family: 'Lato', sans-serif; 
+    line-height: 1.6;
+    color: #333;
+    background-color: #f9f9f9;
+}
+
+/* === NAVBAR === */
+.navbar {
+    background-color: #fff;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    
+    /* TASK 2: Flexbox Layout */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    /* Sticky Navigation */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-family: 'Playfair Display', serif; /* Using Display Font */
+    font-weight: bold;
+    color: #6f4e37; 
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #6f4e37;
+}
+
+.btn-main {
+    background-color: #6f4e37;
+    color: white !important;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.btn-main:hover {
+    background-color: #553e2d;
+}
+
+/* === HERO SECTION === */
+.hero {
+    height: 80vh; 
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1600');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+
+    /* TASK 3: Centering */
+    display: flex;
+    flex-direction: column; /* Stack H1 and P */
+    justify-content: center;
+    align-items: center;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif; /* Display Font */
+    font-size: 4rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero p {
+    font-size: 1.2rem;
+}
+
+/* === MENU SECTION === */
+.section {
+    padding: 4rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-alt {
+    background-color: white;
+    text-align: center;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: #6f4e37;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+}
+
+.menu-container {
+    /* TASK 4: Grid Layout */
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: center; 
+    gap: 2rem;
+}
+
+.coffee-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    width: 300px; 
+    padding-bottom: 20px;
+    text-align: center;
+    
+    /* Bonus: Hover effect */
+    transition: transform 0.3s ease;
+}
+
+.coffee-card:hover {
+    transform: translateY(-5px);
+}
+
+.image-box {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    position: relative; 
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* === POSITIONING CHALLENGE === */
+.badge {
+    background-color: #ff6b6b;
+    color: white;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border-radius: 4px;
+
+    /* TASK 5: Absolute Positioning */
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.coffee-card h3 {
+    margin: 15px 0 5px;
+    font-family: 'Playfair Display', serif;
+    color: #333;
+}
+
+.price {
+    display: block;
+    color: #6f4e37;
+    font-weight: bold;
+    margin-top: 10px;
+    font-size: 1.2rem;
+}
+
+.about-content, .contact-content {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #555;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.footer {
+    text-align: center;
+    padding: 2rem;
+    background: #333;
+    color: white;
+    margin-top: auto;
+}
+    </script>
+
+    <!-- HIDDEN FULL SOURCE CODE: HTML -->
+    <script id="full-html-source" type="text/plain">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solution: Coffee Shop Landing Page</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- TASK 1: FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">☕ Bean & Brew</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact" class="btn-main">Order Now</a></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>Start Your Day Right</h1>
+            <p>Premium roasted coffee for the true enthusiast.</p>
+        </div>
+    </header>
+
+    <section id="menu" class="section">
+        <h2 class="section-title">Our Favorites</h2>
+
+        <div class="menu-container">
+            <!-- Card 1 -->
+            <div class="coffee-card">
+                <div class="image-box">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400" alt="Latte" loading="lazy">
+                    <span class="badge">Popular</span>
+                </div>
+                <h3>Classic Latte</h3>
+                <p>Smooth espresso with steamed milk.</p>
+                <span class="price">$4.50</span>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="coffee-card">
+                <div class="image-box">
+                    <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=400" alt="Cappuccino" loading="lazy">
+                </div>
+                <h3>Cappuccino</h3>
+                <p>Rich espresso with thick foam.</p>
+                <span class="price">$4.00</span>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="coffee-card">
+                <div class="image-box">
+                    <img src="https://fancifuleats.com/wp-content/uploads/2022/09/dark-chocolate-mocha-3-1.jpg" alt="Mocha" loading="lazy">
+                </div>
+                <h3>Choco Mocha</h3>
+                <p>Espresso, chocolate, and milk.</p>
+                <span class="price">$5.50</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section section-alt">
+        <h2 class="section-title">About Us</h2>
+        <div class="about-content">
+            <p>We source our beans from straight from the farmers to your cup. Quality is our middle name.</p>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <h2 class="section-title">Visit Us</h2>
+        <div class="contact-content">
+            <p>123 Coffee Lane, Brew City</p>
+            <p>Open Daily: 7am - 8pm</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Bean & Brew Coffee House.</p>
+    </footer>
+
+    </body>
+    </html>
+    
+    </script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
